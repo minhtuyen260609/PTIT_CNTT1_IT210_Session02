@@ -1,0 +1,14 @@
+1.
+<%! private int requestCounter = 0; %>: biến dùng chung cho nhiều request, dễ gây race condition và sai dữ liệu.
+2.
+requestCounter++ trong JSP: view đang xử lý logic, vi phạm nguyên tắc thin view.
+3.
+List<Student> list = ...: dùng scriptlet và ép kiểu trong JSP, làm code khó đọc, khó bảo trì.
+4.
+for + if/else xếp loại trong JSP: chứa quá nhiều logic Java trong view, nên thay bằng JSTL.
+5.
+<%= sv.getFullName() %>: có nguy cơ XSS, nên dùng <c:out>.
+6.
+<%= sv.getScore()%>;: thừa dấu ;, làm hiển thị sai kết quả.
+7.
+<!-- ... -->: comment HTML vẫn gửi xuống client, nên dùng comment JSP <%-- --%>.

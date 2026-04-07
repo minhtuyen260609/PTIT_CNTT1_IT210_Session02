@@ -1,0 +1,5 @@
+1. `"/api/*"` làm `/welcome` bị 404 vì `DispatcherServlet` chỉ xử lý các URL bắt đầu bằng `/api/`. Nghĩa là nó chỉ nghe các URL như `/api/welcome`, `/api/home`..., còn `/welcome` không được chuyển vào Spring MVC.
+
+2. `@ComponentScan(basePackages = "com.demo.service")` làm Spring chỉ quét bean trong package `com.demo.service`. Vì vậy Spring MVC không tìm thấy `@Controller` trong `com.demo.controller`, nên `WelcomeController` không được đăng ký.
+
+3. Nếu chỉ sửa lỗi 1 mà không sửa lỗi 2 thì ứng dụng vẫn không chạy đúng. Lúc này request `/welcome` đã vào được `DispatcherServlet`, nhưng Spring vẫn không tìm thấy `WelcomeController` để xử lý, nên request vẫn thất bại.
